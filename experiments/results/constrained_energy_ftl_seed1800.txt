@@ -1,0 +1,39 @@
+seed block 1800: 240 candidates, 0 errors; coarse h=0.5, fine h=0.25
+family | candidates | valid | reachable | r>1.001 (coarse) | r>=1.01 (fine) | max fine/coarse r
+  alcubierre_benchmark      |  30 |  30 |  30 |  30 |  30 | 5.5686
+  non_alcubierre_adm        |  30 |  30 |  30 |  12 |  10 | 1.0717
+  matter_first              |  30 |  30 |  30 |   0 |   0 | 1.0000
+  causal_cone_engineering   |  30 |  30 |  30 |   6 |   6 | 1.0977
+  proper_distance_shortcut  |  30 |  30 |  30 |  15 |  13 | 1.1293
+  dynamic_pulse             |  30 |  30 |  30 |  13 |   8 | 1.0317
+  topology_like             |  30 |  30 |  30 |  20 |  16 | 1.0831
+  modified_gravity_sandbox  |  30 |  30 |  30 |  17 |  12 | 1.0660
+H1: non-Alcubierre families with a candidate at fine r >= 1.01: 6 of 7 -> SUPPORTED (needs >= 3)
+H2: candidates at fine r >= 1.01: 95; with NEC integral <= 1e-6 on the held-out grid: 0 -> SUPPORTED
+H3: min Eulerian I among r >= 1.01: 3.096e-03 (budget needs <= 5.12e-24; orders above 20.8) -> SUPPORTED (needs >= 1e-4)
+H4: Spearman(r-1, I) over 113 candidates with fine r >= 1.001: 0.532 -> SUPPORTED (needs > 0.5)
+H5: Spearman(declared velocity, r-1) over 210 valid non-Alcubierre candidates: -0.241 -> SUPPORTED (needs < 0.5)
+H6: valid Alcubierre candidates 30; worst |T_nav - oracle|/oracle = 0.0119; outside 3%: 0; r < 0.97 declared: 0 -> SUPPORTED
+H7: refinement within 25%: 111 of 113 (98%) -> SUPPORTED (needs >= 80%)
+--- constrained view (stage 2 values where available; L = 1 m, budget 620 EJ)
+eps=0.01: 95 feasible of 240; cheapest: dynamic_pulse k=16 r=1.020 I=3.096e-03 E=3.75e+41 J (20.8 orders above budget)
+eps=0.05: 46 feasible of 240; cheapest: alcubierre_benchmark k=27 r=1.313 I=2.165e-01 E=2.62e+43 J (22.6 orders above budget)
+eps=0.2: 30 feasible of 240; cheapest: alcubierre_benchmark k=27 r=1.313 I=2.165e-01 E=2.62e+43 J (22.6 orders above budget)
+eps=1.0: 25 feasible of 240; cheapest: alcubierre_benchmark k=1 r=3.748 I=9.153e-01 E=1.11e+44 J (23.3 orders above budget)
+Pareto front (max r, min I) over 240 valid candidates: 19 points
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    matter_first               r=1.0000 I=0.000e+00 (-inf orders above budget)
+    dynamic_pulse              r=1.0000 I=4.690e-09 (15.0 orders above budget)
+    dynamic_pulse              r=1.0019 I=1.433e-04 (19.4 orders above budget)
+    dynamic_pulse              r=1.0199 I=3.096e-03 (20.8 orders above budget)
+    dynamic_pulse              r=1.0266 I=4.106e-03 (20.9 orders above budget)
+    dynamic_pulse              r=1.0317 I=2.346e-02 (21.7 orders above budget)
+    alcubierre_benchmark       r=1.3130 I=2.165e-01 (22.6 orders above budget)
+candidates with fine r > 1.001 and NEC integral <= 1e-6: 0 of 113
+top 10 by the old aggregate fitness (declared FTL): proper/0(r=1.03), dynami/14(r=0.97), dynami/3(r=1.03), dynami/4(r=0.94), dynami/23(r=0.96), dynami/5(r=0.96), dynami/17(r=1.02), dynami/21(r=1.01), dynami/2(r=0.97), dynami/22(r=1.02)
+   of which feasible at eps=0.05: 0
+top 10 by the feasibility rule at eps=0.05: alcubi/27(r=1.31), non_al/27(r=1.05), non_al/5(r=1.06), alcubi/4(r=1.75), non_al/10(r=1.07), alcubi/1(r=3.75), alcubi/23(r=2.21), non_al/2(r=1.07), proper/27(r=1.13), modifi/15(r=1.06)

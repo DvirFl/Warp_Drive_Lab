@@ -1,0 +1,5 @@
+Spearman(|amplitude|, effective_ftl_ratio) = +0.575
+Spearman(|amplitude|, negative_energy_integral) = +0.915
+Spearman(|amplitude|, fitness) = +0.371
+fitness ftl-term range 0.000..0.531 ; negE-term range 0.000..0.009
+|amp|>0.72 (n=33): mean ftl ratio 0.343, mean fitness 0.162 | |amp|<0.3 (n=107): ftl 0.098 fitness 0.064

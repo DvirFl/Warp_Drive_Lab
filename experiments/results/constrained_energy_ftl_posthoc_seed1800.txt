@@ -1,0 +1,18 @@
+(a) H2 discriminating power: (candidates with NEC integral > 1e-6, candidates) among those with and without an advantage
+  alcubierre_benchmark       advantage (r>=1.01): (30, 30)   no advantage (r<1.001): (0, 0)
+  causal_cone_engineering    advantage (r>=1.01): (6, 6)   no advantage (r<1.001): (24, 24)
+  dynamic_pulse              advantage (r>=1.01): (8, 8)   no advantage (r<1.001): (17, 17)
+  matter_first               advantage (r>=1.01): (0, 0)   no advantage (r<1.001): (25, 30)
+  modified_gravity_sandbox   advantage (r>=1.01): (12, 12)   no advantage (r<1.001): (13, 13)
+  non_alcubierre_adm         advantage (r>=1.01): (10, 10)   no advantage (r<1.001): (18, 18)
+  proper_distance_shortcut   advantage (r>=1.01): (13, 13)   no advantage (r<1.001): (15, 15)
+  topology_like              advantage (r>=1.01): (16, 16)   no advantage (r<1.001): (10, 10)
+(b) cheapest candidate with fine r >= 1.01 per family (held-out I), E at L = 1 m, and the L that fits 620 EJ
+  alcubierre_benchmark       n=30  min I=2.165e-01  r=1.313  E(1 m)=2.62e+43 J  L for 620 EJ = 2.37e-23 m
+  causal_cone_engineering    n= 6  min I=9.960e-01  r=1.034  E(1 m)=1.21e+44 J  L for 620 EJ = 5.14e-24 m
+  dynamic_pulse              n= 8  min I=3.096e-03  r=1.020  E(1 m)=3.75e+41 J  L for 620 EJ = 1.65e-21 m
+  matter_first               none
+  modified_gravity_sandbox   n=12  min I=3.653e-01  r=1.014  E(1 m)=4.42e+43 J  L for 620 EJ = 1.40e-23 m
+  non_alcubierre_adm         n=10  min I=5.760e-01  r=1.053  E(1 m)=6.97e+43 J  L for 620 EJ = 8.89e-24 m
+  proper_distance_shortcut   n=13  min I=2.007e-01  r=1.023  E(1 m)=2.43e+43 J  L for 620 EJ = 2.55e-23 m
+  topology_like              n=16  min I=3.262e+00  r=1.027  E(1 m)=3.95e+44 J  L for 620 EJ = 1.57e-24 m

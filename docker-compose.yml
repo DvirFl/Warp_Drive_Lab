@@ -1,0 +1,95 @@
+# docker compose up ui api            -> UI on :8501, API on :8000 (docs at /docs), sharing one database volume
+# docker compose run --rm cli warp-lab run-random --n 200 --sampler lhs --sparse
+# docker compose run --rm test        -> the test suite
+# More: docs/DOCKER.md
+name: warp-lab
+
+x-build: &build
+  context: .
+  args:
+    EXTRAS: ${WARP_LAB_EXTRAS:-ui,api,training,jax}
+
+x-environment: &environment
+  # unset = the project defaults; set these in a .env file next to this one
+  WARP_LAB_FTL_MEASURE: ${WARP_LAB_FTL_MEASURE:-declared}
+  WARP_LAB_ENERGY_OBSERVER: ${WARP_LAB_ENERGY_OBSERVER:-static}
+
+services:
+  ui:
+    build: { <<: *build, target: runtime }
+    image: warp-lab:latest
+    command:
+      - python
+      - -m
+      - streamlit
+      - run
+      - src/warp_lab/ui/Home.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+      - --browser.gatherUsageStats=false
+    ports: ["${WARP_LAB_UI_PORT:-8501}:8501"]
+    environment: *environment
+    volumes: ["warp_data:/app/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+
+  api:
+    build: { <<: *build, target: runtime }
+    image: warp-lab:latest
+    command: ["warp-lab", "api", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["${WARP_LAB_API_PORT:-8000}:8000"]
+    environment: *environment
+    volumes: ["warp_data:/app/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  # one-off commands: docker compose run --rm cli <command>
+  # (experiment results are written to ./experiments/results on the host so they survive the container)
+  cli:
+    build: { <<: *build, target: runtime }
+    image: warp-lab:latest
+    profiles: ["tools"]
+    environment: *environment
+    volumes:
+      - warp_data:/app/data
+      - ./experiments/results:/app/experiments/results
+
+  # the startup experiment queue (main.py): replications and new experiments on fresh seed blocks, resumable.
+  #   docker compose --profile autorun up -d autorun        # start (or resume after any interruption)
+  #   docker compose --profile autorun logs -f autorun      # progress;  ./experiments/results/AUTORUN_SUMMARY.md = grades
+  #   docker compose run --rm cli python main.py plan --jobs 4   # what it would run and how long (estimates)
+  # Results, logs, state and summary go to ./experiments/results (bind mount), so they survive `down -v`.
+  autorun:
+    build: { <<: *build, target: runtime }
+    image: warp-lab:latest
+    profiles: ["autorun"]
+    command: ["python", "main.py", "startup"]
+    environment:
+      <<: *environment
+      WARP_LAB_AUTORUN_SELECT: ${WARP_LAB_AUTORUN_SELECT:-all}
+      WARP_LAB_AUTORUN_JOBS: ${WARP_LAB_AUTORUN_JOBS:-1}
+      WARP_LAB_AUTORUN_MAX_HOURS: ${WARP_LAB_AUTORUN_MAX_HOURS:-0}
+    volumes:
+      - ./experiments/results:/app/experiments/results
+    restart: on-failure
+    stop_grace_period: 60s # SIGTERM: the queue stops the running experiment cleanly and resumes on the next start
+
+  test:
+    build: { <<: *build, target: dev }
+    image: warp-lab:dev
+    profiles: ["tools"]
+    command: ["pytest", "tests/", "-q"]
+
+volumes:
+  warp_data:

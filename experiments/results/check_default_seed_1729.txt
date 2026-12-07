@@ -1,0 +1,4 @@
+60 candidates at selection seed 1729
+V0: RMS error 0.2143  mean signed error +0.1345
+V3: RMS error 0.0968  mean signed error +0.0505
+RMS change -54.8%; |mean error| 0.1345 -> 0.0505

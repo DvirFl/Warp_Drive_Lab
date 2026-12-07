@@ -1,0 +1,8 @@
+32 common candidates, selection seeds 1..10; max |ref difference| between files 0.00e+00
+V0:  27 pts M1 0.1507 M2 0.0628 bias +0.0341 | 125 pts M1 0.0675 M2 0.0299 bias +0.0246
+V3:  27 pts M1 0.0912 M2 0.0328 bias +0.0217 | 125 pts M1 0.0341 M2 0.0079 bias +0.0049
+N1 V0 M1 change 27 -> 125: -55.2%
+N2 V3 vs V0 M1 at 125 pts: -49.5%  (at 27 pts: -39.5%)
+N3 V0 bias at 125 pts: +0.0246
+N4 V0 M2 change 27 -> 125: -52.4%
+mean error at the real selection seed 0, 125 pts: V0 +0.0287  V3 +0.0128

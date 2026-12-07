@@ -1,0 +1,22 @@
+seed 2024, 40 candidates per family, 125-point importance grid
+A. FTL: family | scored | timelike | max |ftl - |v_char|| | share with ftl > 1.001 | max ftl
+   alcubierre_benchmark      |  40 | 1.00 | 2.2e-16 | 1.00 | 4.878
+   non_alcubierre_adm        |  40 | 0.97 | 2.8e-17 | 0.00 | 0.441
+   matter_first              |  40 | 0.00 | nan | 0.00 | 0.000
+   causal_cone_engineering   |  40 | 0.50 | 1.1e-16 | 0.00 | 0.838
+   proper_distance_shortcut  |  40 | 0.82 | 1.4e-17 | 0.00 | 1.000
+   dynamic_pulse             |  40 | 1.00 | 5.6e-17 | 0.00 | 0.569
+   topology_like             |  40 | 0.80 | 3.5e-18 | 0.00 | 1.000
+   modified_gravity_sandbox  |  40 | 0.95 | 5.6e-17 | 0.00 | 1.000
+B. observer: family | scored | median static/Eulerian (both > 0) | candidates where only one is > 0
+   alcubierre_benchmark      |  40 | 1.480 | 0
+   non_alcubierre_adm        |  40 | 0.990 | 0
+   matter_first              |  40 | 1.000 | 0
+   causal_cone_engineering   |  40 | 0.825 | 0
+   proper_distance_shortcut  |  40 | 0.996 | 0
+   dynamic_pulse             |  40 | 0.570 | 0
+   topology_like             |  40 | 1.000 | 0
+   modified_gravity_sandbox  |  40 | 0.987 | 0
+pooled Spearman(static, Eulerian) over 317 candidates: 0.989
+families with median static/Eulerian > 1: 1 of 8 with data
+candidates where exactly one observer sees negative energy: 0

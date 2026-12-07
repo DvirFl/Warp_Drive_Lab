@@ -1,0 +1,60 @@
+seed block 20000: 6 complete seeds (18 units); budget 200
+derivation check (derived arm fitness vs direct ambient scoring, first 10 candidates per stream, first 2 seeds): worst difference 0.00e+00
+config / arm | checkpoint 200: held-out mean (SD) | mean gap | gap failures (>0.2)
+  R27    D-S: +0.391 (0.065) | gap -0.0010 | 0/6
+  R27    D-E: +0.390 (0.064) | gap -0.0024 | 0/6
+  R27    M-S: +0.693 (0.000) | gap +0.0000 | 0/6
+  R27    M-E: +0.693 (0.000) | gap +0.0000 | 0/6
+  R125   D-S: +0.392 (0.063) | gap +0.0024 | 0/6
+  R125   D-E: +0.390 (0.064) | gap +0.0025 | 0/6
+  R125   M-S: +0.693 (0.000) | gap +0.0000 | 0/6
+  R125   M-E: +0.693 (0.000) | gap +0.0000 | 0/6
+  LS27   D-S: +0.292 (0.139) | gap +0.1137 | 1/6
+  LS27   D-E: +0.291 (0.139) | gap +0.1137 | 1/6
+  LS27   M-S: +0.693 (0.000) | gap +0.0000 | 0/6
+  LS27   M-E: +0.693 (0.000) | gap +0.0000 | 0/6
+  LS27W  D-S: +0.362 (0.026) | gap +0.0081 | 0/6
+  LS27W  D-E: +0.361 (0.027) | gap +0.0081 | 0/6
+  LS27W  M-S: +0.693 (0.000) | gap +0.0000 | 0/6
+  LS27W  M-E: +0.693 (0.000) | gap +0.0000 | 0/6
+  LSM27  D-S: +0.241 (0.194) | gap +0.1536 | 2/6
+  LSM27  D-E: +0.239 (0.193) | gap +0.1535 | 2/6
+  LSM27  M-S: +0.693 (0.000) | gap +0.0000 | 0/6
+  LSM27  M-E: +0.693 (0.000) | gap +0.0000 | 0/6
+C0: D-S means vs stored originals: LS27 0.292 vs 0.404; R125 gap +0.0024 (<=0.02), R27 gap -0.0010 (in [0,0.06]) -> REFUTED
+P1: LSM27 - LS27 held-out mean (one-sided MWU p): D-S -0.050 (p=0.4363); D-E -0.052 (p=0.4363); M-S +0.000 (p=1.0000); M-E +0.000 (p=1.0000) -> REFUTED
+P2: mean gap R125 vs R27: D-S +0.0024 vs -0.0010; D-E +0.0025 vs -0.0024; M-S +0.0000 vs +0.0000; M-E +0.0000 vs +0.0000 -> REFUTED
+P3: mean gap LS27W vs LS27: D-S +0.0081 vs +0.1137; D-E +0.0081 vs +0.1137; M-S +0.0000 vs +0.0000; M-E +0.0000 vs +0.0000 | held-out LS27W-LS27: D-S +0.070; D-E +0.069; M-S +0.000; M-E +0.000 -> REFUTED
+P5: held-out LS27 - R27: D-S -0.099; D-E -0.099; M-S +0.000; M-E +0.000 -> REFUTED
+P6: dynamic_pulse share of pooled R27+R125 winners: D-S 58%, M-S 0% (drop 58 points) -> SUPPORTED (needs >= 15)
+P7: sign flips between observers: none; dynamic_pulse winner-share shift S vs E: D 8, M 0 points -> SUPPORTED (needs <= 10)
+--- descriptive: winner families of R27 and LS27 at checkpoint 200, per arm
+  R27 D-S: dynamic_pulse 4, non_alcubierre_adm 2
+  R27 D-E: dynamic_pulse 3, non_alcubierre_adm 2, modified_gravity_sandbox 1
+  R27 M-S: matter_first 6
+  R27 M-E: matter_first 6
+  LS27 D-S: non_alcubierre_adm 2, modified_gravity_sandbox 2, topology_like 1, dynamic_pulse 1
+  LS27 D-E: non_alcubierre_adm 2, modified_gravity_sandbox 2, topology_like 1, dynamic_pulse 1
+  LS27 M-S: matter_first 6
+  LS27 M-E: matter_first 6
+--- descriptive: held-out mean by checkpoint (50/100/200)
+  R27    D-S: +0.282 / +0.303 / +0.391
+  R27    D-E: +0.280 / +0.301 / +0.390
+  R27    M-S: +0.689 / +0.693 / +0.693
+  R27    M-E: +0.689 / +0.693 / +0.693
+  R125   D-S: +0.353 / +0.364 / +0.392
+  R125   D-E: +0.350 / +0.362 / +0.390
+  R125   M-S: +0.689 / +0.693 / +0.693
+  R125   M-E: +0.689 / +0.693 / +0.693
+  LS27   D-S: +0.272 / +0.258 / +0.292
+  LS27   D-E: +0.270 / +0.257 / +0.291
+  LS27   M-S: +0.690 / +0.693 / +0.693
+  LS27   M-E: +0.690 / +0.693 / +0.693
+  LS27W  D-S: +0.280 / +0.308 / +0.362
+  LS27W  D-E: +0.279 / +0.306 / +0.361
+  LS27W  M-S: +0.690 / +0.693 / +0.693
+  LS27W  M-E: +0.690 / +0.693 / +0.693
+  LSM27  D-S: +0.263 / +0.200 / +0.241
+  LSM27  D-E: +0.259 / +0.198 / +0.239
+  LSM27  M-S: +0.690 / +0.693 / +0.693
+  LSM27  M-E: +0.690 / +0.693 / +0.693

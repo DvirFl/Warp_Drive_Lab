@@ -1,0 +1,8 @@
+POST-HOC 1: non-commensurate radii (v, R, h) -> oracle T, lattice T, rel err
+  v=2.0 R=1.03: oracle 9.485000 | h=0.5: 9.491658 (+7.02e-04) | h=0.25: 9.485000 (+0.00e+00)
+  v=2.0 R=1.1: oracle 9.450000 | h=0.5: 9.456456 (+6.83e-04) | h=0.25: 9.450000 (-1.88e-16)
+  v=2.0 R=1.17: oracle 9.415000 | h=0.5: 9.409790 (-5.53e-04) | h=0.25: 9.415000 (+0.00e+00)
+  v=1.5 R=1.1: oracle 12.571119 | h=0.5: 12.571116 (-2.21e-07) | h=0.25: 12.571119 (+1.41e-16)
+  v=0.5 R=1.1: oracle 19.428339 | h=0.5: 19.346350 (-4.22e-03) | h=0.25: 19.391883 (-1.88e-03)
+POST-HOC 2: is B=(-20,0,0) reachable in the continuum for v=2? on-axis ray dx/dt = v f - 1
+  on-axis backward ray reaches x=-20 at T = [21.86267467] -> ratio 0.9148011533813925

@@ -1,0 +1,22 @@
+# Optional NVIDIA GPU override. Needs a Linux host with an NVIDIA driver and the NVIDIA container toolkit.
+# UNTESTED on a GPU (the authors had none). Lean GTX 1650 SUPER set by default; use gpu-full on other cards.
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml build
+#   docker compose -f docker-compose.yml -f docker-compose.gpu.yml run --rm cli python scripts/check_environment.py --gpu-smoke
+x-gpu: &gpu
+  build:
+    args:
+      EXTRAS: ${WARP_LAB_EXTRAS:-ui,api,training,gpu-gtx1650s}
+  environment:
+    WARP_LAB_JAX_PLATFORMS: cuda,gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            count: all
+            capabilities: [gpu]
+
+services:
+  ui: *gpu
+  api: *gpu
+  cli: *gpu

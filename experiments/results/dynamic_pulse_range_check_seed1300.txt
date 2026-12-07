@@ -1,0 +1,7 @@
+3000 valid of 3000; top 5% = 150; selection fitness top 0.310..0.467; same candidates on 256-pt grid: mean 0.354
+  amplitude      top-5% in edge decile: 0.707  (all candidates 0.196; chance 0.10)  mean -0.523 range [-0.8,0.8]
+  spatial_width  top-5% in edge decile: 0.320  (all candidates 0.205; chance 0.10)  mean +2.564 range [1.0,3.0]
+  t_width        top-5% in edge decile: 0.180  (all candidates 0.196; chance 0.10)  mean +1.736 range [0.5,3.0]
+  [256-pt top half of the top 5%] amplitude      edge decile: 0.933
+  [256-pt top half of the top 5%] spatial_width  edge decile: 0.293
+  [256-pt top half of the top 5%] t_width        edge decile: 0.173
