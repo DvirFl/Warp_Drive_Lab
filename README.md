@@ -109,6 +109,13 @@ agree to ~1e-9 absolute error on a test metric. The Natário implementation
 is independently checked against its defining property (zero shift
 divergence) to ~1e-8 in `tests/test_literature_metrics.py`.
 
+## Physics background
+
+New to the physics, or want the formulas behind a module? [`docs/PHYSICS.md`](docs/PHYSICS.md) explains each step
+of the pipeline, intuition first and formulas second: the 3+1 metric, Alcubierre / Natario / Van Den Broeck, curvature,
+the stress-energy each geometry demands, NEC/WEC/SEC/DEC, tidal forces and horizons, the joule conversion, and the
+numerics. It ends with a table mapping every step to its module under `src/warp_lab/`.
+
 ## Architecture
 
 ```
@@ -161,6 +168,8 @@ src/warp_lab/
 ```
 
 > Search-mode comparison (random vs LHS vs evolve, with corrections to earlier claims): see [`experiments/README.md`](experiments/README.md). **Plain `--sampler random` currently beats `lhs` and `evolve` on the real objective.**
+>
+> Formulas and intuition behind every module: [`docs/PHYSICS.md`](docs/PHYSICS.md).
 >
 > Continuing this project in a new session? Start from [`docs/HANDOFF.md`](docs/HANDOFF.md): verified status, open items, and the non-obvious gotchas.
 
